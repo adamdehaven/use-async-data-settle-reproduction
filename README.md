@@ -55,9 +55,23 @@ Three tests run, covering two variants of the same teardown bug plus a control:
 Both variants go through the same `_off()` teardown path; the navigation variant simply shows that
 ordinary routing is what performs the teardown. Reproduces deterministically (6/6 repeat runs).
 
-To see it in a browser: `pnpm build && pnpm preview`, open http://localhost:3000. For the navigation
-variant, open `/loading` and click through to `/result` before it finishes loading; for the unmount
-variant, open `/unmount` and click _"Unmount child while its fetch is in-flight"_.
+### See it in a browser
+
+```bash
+pnpm build && pnpm preview   # http://localhost:3000
+```
+
+The fetch takes ~5s; act while the page shows `child fetch status: pending` (it shows a "window
+OPEN" hint). If you wait until it says the fetch finished, you'll see the green "OK" state (no bug) -
+reload and try again.
+
+- **Navigation variant:** open `/loading`, then - while status is `pending` - click _"Go to the
+  result page"_. On `/result` you should see `status: pending`, `data: null`, `error: null`, and a
+  red **BUG** message.
+- **Unmount variant:** open `/unmount`, then - while status is `pending` - click _"Unmount child…"_.
+  The observed `status` stays `pending` with a red **BUG** message.
+
+In both, a correct Nuxt would show `status: idle` (green) instead.
 
 ## Expected vs actual
 

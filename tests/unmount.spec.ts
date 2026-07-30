@@ -26,6 +26,6 @@ test('control: without unmounting, the exact same fetch settles to success', asy
   // by the teardown, not by a fetch that never runs.
   await page.goto('/unmount')
   await expect(page.getByTestId('child-status')).toContainText('pending')
-  await expect(page.getByTestId('observed-status')).toContainText('success', { timeout: 5_000 })
+  await expect(page.getByTestId('observed-status')).toContainText('success', { timeout: 10_000 })
   await expect(page.getByTestId('settled')).toBeVisible()
 })

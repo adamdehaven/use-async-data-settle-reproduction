@@ -9,7 +9,8 @@ import { asyncState } from '../shared'
 const { data, error, status } = useAsyncData(
   'shared-resource',
   async () => {
-    await new Promise(resolve => setTimeout(resolve, 1500))
+    // 5s so there is a comfortable window to click/navigate before the fetch resolves.
+    await new Promise(resolve => setTimeout(resolve, 5000))
     return { title: 'Resource loaded' }
   },
   {
@@ -31,5 +32,13 @@ asyncState.value = { status, data, error }
 </script>
 
 <template>
-  <p data-testid="child-status">child mounted, status: {{ status }}</p>
+  <p data-testid="child-status">
+    child fetch status: <strong>{{ status }}</strong>
+    <span v-if="status === 'pending'" style="color: #b8860b;">
+      &nbsp;— window OPEN (~5s): unmount / navigate away NOW to trigger the bug
+    </span>
+    <span v-else style="color: green;">
+      &nbsp;— fetch finished; reload this page to try again
+    </span>
+  </p>
 </template>
