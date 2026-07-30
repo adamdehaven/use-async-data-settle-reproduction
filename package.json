@@ -1,0 +1,18 @@
+{
+  "name": "use-async-data-reproduction",
+  "private": true,
+  "type": "module",
+  "description": "Minimal reproduction: unmounting a component while its useAsyncData fetch is in-flight leaves the composable stuck in a non-terminal state (status 'pending', no data, no error) in Nuxt >= 4.5.0",
+  "scripts": {
+    "dev": "nuxi dev",
+    "build": "nuxi build",
+    "preview": "node .output/server/index.mjs",
+    "test": "nuxi build && playwright test"
+  },
+  "dependencies": {
+    "nuxt": "4.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
